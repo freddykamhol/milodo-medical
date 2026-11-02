@@ -227,7 +227,7 @@ export async function getBlogPostBySlug(slugPath: string): Promise<BlogPost | nu
                   }
                 }
                 return null;
-              }),
+              })
           : undefined,
       );
       return { ...toMeta(meta), content };
