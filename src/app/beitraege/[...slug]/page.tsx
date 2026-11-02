@@ -67,7 +67,7 @@ export default async function BeitragPage(props: {
       {post.contentCss ? (
         <style dangerouslySetInnerHTML={{ __html: post.contentCss }} />
       ) : null}
-      <main className="mx-auto w-[calc(100%-2rem)] max-w-none px-0 pb-12 pt-10 md:w-[75vw] md:pb-16 md:pt-12">
+      <main className="blog-post-main mx-auto max-w-none px-0 pb-12 pt-10 md:pb-16 md:pt-12">
         <PostBody html={html} postTitle={post.title} />
       </main>
     </div>

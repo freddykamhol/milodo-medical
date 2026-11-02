@@ -73,6 +73,16 @@ async function readPostContent(
   return "";
 }
 
+function normalizeExportedHtml(html: string): string {
+  // milodo-app stores newline-separated text from one editor block as multiple
+  // paragraphs. Keep the block as one paragraph and preserve the line break.
+  return html.replace(
+    /(<div\s+class=["'][^"']*\bmilodo-blog-rich\b[^"']*["'][^>]*>)([\s\S]*?)(<\/div>)/gi,
+    (_match, opening: string, inner: string, closing: string) =>
+      `${opening}${inner.replace(/<\/p>\s*<p>/gi, "<br />")}${closing}`,
+  );
+}
+
 async function listCategories(dir: string): Promise<string[]> {
   const sftpCfg = getSftpConfigFromEnv();
   if (sftpCfg) {
@@ -209,7 +219,7 @@ export async function getBlogPostBySlug(slugPath: string): Promise<BlogPost | nu
         : ((await readJson(postJsonPath)) as BlogExportMeta);
       if (!meta) continue;
       if (String(meta.slug || "") !== parsed.slug) continue;
-      const exportedHtml = String(meta.contentHtml || "").trim();
+      const exportedHtml = normalizeExportedHtml(String(meta.contentHtml || "").trim());
       const content = exportedHtml || (await readPostContent(
         dir,
         meta,

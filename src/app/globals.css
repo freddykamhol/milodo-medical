@@ -319,6 +319,10 @@ footer {
 
 /* Structured content exported by milodo-app already contains its own block wrappers.
    Prevent the legacy Markdown paragraph rules from doubling their spacing. */
+.blog-post-main {
+  width: 75%;
+}
+
 .markdown-content .milodo-blog-content .milodo-blog-rich {
   margin: 0;
 }
@@ -329,4 +333,10 @@ footer {
 
 .markdown-content .milodo-blog-content .milodo-blog-rich p {
   margin: 0;
+}
+
+@media (max-width: 767px) {
+  .blog-post-main {
+    width: calc(100% - 2rem);
+  }
 }
