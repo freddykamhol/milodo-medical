@@ -11,8 +11,11 @@ type BlogExportMeta = {
   excerpt: string;
   titleImageKey: string;
   publishedAt: string; // ISO
-  content?: string;
-  body?: string;
+  formatVersion?: number;
+  contentFormat?: "html" | "markdown";
+  contentHtml?: string;
+  contentCss?: string;
+  contentMd?: string;
 };
 
 export type BlogPostMeta = {
@@ -27,6 +30,8 @@ export type BlogPostMeta = {
 
 export type BlogPost = BlogPostMeta & {
   content: string;
+  contentFormat: "html" | "markdown";
+  contentCss?: string;
 };
 
 function exportBaseDir(): string {
@@ -54,7 +59,7 @@ async function readPostContent(
   meta: BlogExportMeta,
   readRemote?: () => Promise<string | null>,
 ): Promise<string> {
-  const embedded = [meta.content, meta.body].find(
+  const embedded = [meta.contentMd].find(
     (value) => typeof value === "string" && value.trim(),
   );
   if (embedded) return embedded;
@@ -204,7 +209,8 @@ export async function getBlogPostBySlug(slugPath: string): Promise<BlogPost | nu
         : ((await readJson(postJsonPath)) as BlogExportMeta);
       if (!meta) continue;
       if (String(meta.slug || "") !== parsed.slug) continue;
-      const content = await readPostContent(
+      const exportedHtml = String(meta.contentHtml || "").trim();
+      const content = exportedHtml || (await readPostContent(
         dir,
         meta,
         sftpCfg
@@ -229,8 +235,13 @@ export async function getBlogPostBySlug(slugPath: string): Promise<BlogPost | nu
                 return null;
               })
           : undefined,
-      );
-      return { ...toMeta(meta), content };
+      ));
+      return {
+        ...toMeta(meta),
+        content,
+        contentFormat: exportedHtml ? "html" : "markdown",
+        contentCss: String(meta.contentCss || "").trim() || undefined,
+      };
     } catch {
       continue;
     }

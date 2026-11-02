@@ -51,7 +51,7 @@ export default async function BeitragPage(props: {
   const post = await getBlogPostBySlug(slugPath);
   if (!post) notFound();
 
-  const html = await markdownToHtml(post.content);
+  const html = post.contentFormat === "html" ? post.content : await markdownToHtml(post.content);
   const readingTimeMinutes = estimateReadingTimeMinutes(post.content);
 
   return (
@@ -64,7 +64,10 @@ export default async function BeitragPage(props: {
         category={post.category}
         readingTimeMinutes={readingTimeMinutes}
       />
-      <main className="mx-auto max-w-3xl px-6 pb-12 pt-10 md:pb-16 md:pt-12">
+      {post.contentCss ? (
+        <style dangerouslySetInnerHTML={{ __html: post.contentCss }} />
+      ) : null}
+      <main className="mx-auto w-[calc(100%-2rem)] max-w-6xl px-0 pb-12 pt-10 md:w-3/4 md:pb-16 md:pt-12">
         <PostBody html={html} postTitle={post.title} />
       </main>
     </div>
