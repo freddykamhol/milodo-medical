@@ -46,13 +46,31 @@ function encodeSpacesInMarkdownUrls(markdown: string): string {
   });
 }
 
+function normalizeStoredHtml(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|div|h[1-6]|li|blockquote)>/gi, "\n\n")
+    .replace(/<(h[1-6])[^>]*>/gi, (_match, tag: string) => `${"#".repeat(Number(tag.slice(1)))} `)
+    .replace(/<li[^>]*>/gi, "- ")
+    .replace(/<strong[^>]*>|<b[^>]*>/gi, "**")
+    .replace(/<\/strong>|<\/b>/gi, "**")
+    .replace(/<em[^>]*>|<i[^>]*>/gi, "*")
+    .replace(/<\/em>|<\/i>/gi, "*")
+    .replace(/<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)")
+    .replace(/<img\s+[^>]*src=["']([^"']+)["'][^>]*alt=["']([^"']*)["'][^>]*\/?\s*>/gi, "![$2]($1)")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export async function markdownToHtml(markdown: string): Promise<string> {
+  const source = /<\/?[a-z][^>]*>/i.test(markdown) ? normalizeStoredHtml(markdown) : markdown;
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSanitize, schema)
     .use(rehypeStringify)
-    .process(encodeSpacesInMarkdownUrls(markdown));
+    .process(encodeSpacesInMarkdownUrls(source));
   return String(file);
 }

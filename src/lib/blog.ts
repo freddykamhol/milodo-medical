@@ -11,6 +11,8 @@ type BlogExportMeta = {
   excerpt: string;
   titleImageKey: string;
   publishedAt: string; // ISO
+  content?: string;
+  body?: string;
 };
 
 export type BlogPostMeta = {
@@ -45,6 +47,25 @@ function coverImageFromKey(titleImageKey: string): string | undefined {
 async function readJson(filePath: string): Promise<unknown> {
   const raw = await fs.readFile(filePath, "utf8");
   return JSON.parse(raw) as unknown;
+}
+
+async function readPostContent(
+  dir: string,
+  meta: BlogExportMeta,
+  readRemote?: () => Promise<string | null>,
+): Promise<string> {
+  const embedded = [meta.content, meta.body].find(
+    (value) => typeof value === "string" && value.trim(),
+  );
+  if (embedded) return embedded;
+
+  if (readRemote) return (await readRemote()) ?? "";
+
+  for (const filename of ["content.md", "content.html", "body.md", "body.html"]) {
+    const content = await fs.readFile(path.join(dir, filename), "utf8").catch(() => "");
+    if (content.trim()) return content;
+  }
+  return "";
 }
 
 async function listCategories(dir: string): Promise<string[]> {
@@ -167,7 +188,6 @@ export async function getBlogPostBySlug(slugPath: string): Promise<BlogPost | nu
   for (const id of ids) {
     const dir = path.join(catDir, id);
     const postJsonPath = path.join(dir, "post.json");
-    const contentPath = path.join(dir, "content.md");
 
     try {
       const meta = sftpCfg
@@ -184,15 +204,32 @@ export async function getBlogPostBySlug(slugPath: string): Promise<BlogPost | nu
         : ((await readJson(postJsonPath)) as BlogExportMeta);
       if (!meta) continue;
       if (String(meta.slug || "") !== parsed.slug) continue;
-      const content = sftpCfg
-        ? ((await withSftp(async (client, cfg) => {
-            const remotePath = path.posix.join(sftpBlogRoot(cfg), parsed.category, id, "content.md");
-            const raw = await client.get(remotePath);
-            if (Buffer.isBuffer(raw)) return raw.toString("utf8");
-            if (raw instanceof Uint8Array) return Buffer.from(raw).toString("utf8");
-            return String(raw);
-          })) ?? "")
-        : await fs.readFile(contentPath, "utf8").catch(() => "");
+      const content = await readPostContent(
+        dir,
+        meta,
+        sftpCfg
+          ? () =>
+              withSftp(async (client, cfg) => {
+                for (const filename of ["content.md", "content.html", "body.md", "body.html"]) {
+                  try {
+                    const remotePath = path.posix.join(
+                      sftpBlogRoot(cfg),
+                      parsed.category,
+                      id,
+                      filename,
+                    );
+                    const raw = await client.get(remotePath);
+                    if (Buffer.isBuffer(raw)) return raw.toString("utf8");
+                    if (raw instanceof Uint8Array) return Buffer.from(raw).toString("utf8");
+                    return String(raw);
+                  } catch {
+                    // Try the next supported export filename.
+                  }
+                }
+                return null;
+              }),
+          : undefined,
+      );
       return { ...toMeta(meta), content };
     } catch {
       continue;

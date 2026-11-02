@@ -588,6 +588,28 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="relative" aria-label="Kurse">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-8">
+          <div className="flex flex-col gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div>
+              <div className="text-sm font-semibold tracking-tight">Unsere Kurse</div>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[color:var(--muted)]">
+                Entdecke unser aktuelles Kursangebot und finde die passende Schulung für dich oder dein Team.
+              </p>
+            </div>
+            <a
+              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-2xl bg-[var(--accent)] px-5 py-3 text-center text-sm font-semibold text-white shadow-[var(--shadow)] transition hover:opacity-90"
+              href="https://www.hiorg-server.de/kurse_extern.php?ov=mmg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Mehr zu unseren Kursen</span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="ablauf" className="relative scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
           <div className="grid gap-10 md:grid-cols-12">
