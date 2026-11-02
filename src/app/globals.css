@@ -316,3 +316,17 @@ footer {
 .markdown-content :where(tr:last-child td) {
   border-bottom: 0;
 }
+
+/* Structured content exported by milodo-app already contains its own block wrappers.
+   Prevent the legacy Markdown paragraph rules from doubling their spacing. */
+.markdown-content .milodo-blog-content .milodo-blog-rich {
+  margin: 0;
+}
+
+.markdown-content .milodo-blog-content .milodo-blog-rich + .milodo-blog-rich {
+  margin-top: 1rem;
+}
+
+.markdown-content .milodo-blog-content .milodo-blog-rich p {
+  margin: 0;
+}
