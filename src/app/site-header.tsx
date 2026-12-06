@@ -9,7 +9,7 @@ export default function SiteHeader(props: { variant?: "home" | "page" }) {
         <Link href="/" className="inline-flex items-center py-1">
           <Image
             src="/logo/MILODO.png"
-            alt="Milodo Medical Group"
+            alt="Milodo Medical"
             width={160}
             height={160}
             priority={variant === "home"}

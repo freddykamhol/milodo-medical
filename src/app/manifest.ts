@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   const base = siteUrl();
 
   return {
-    name: "Milodo Medical Group",
+    name: "Milodo Medical",
     short_name: "Milodo Medical",
     description:
       "Personalvermittlung im Rettungsdienst in NRW, Erste-Hilfe-Ausbildung und Sanitätsdienst.",

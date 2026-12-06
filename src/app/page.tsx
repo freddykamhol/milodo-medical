@@ -282,7 +282,7 @@ export default async function HomePage() {
                 <br />Wir sorgen dafür, dass Teams im Notfall wissen, was zu tun ist – mit betrieblicher Erste-Hilfe-Ausbildung und individuell angepassten Notfalltrainings für Arztpraxen, Pflegeeinrichtungen und Unternehmen.
                 <br />Darüber hinaus unterstützen wir Rettungsdienste und Krankentransporte bei kurzfristigen oder planbaren Personallücken durch unser Netzwerk qualifizierter Fachkräfte. Auch bei Veranstaltungen stehen wir Ihnen mit professionellen Sanitätsdiensten zur Seite – zuverlässig, strukturiert und persönlich betreut.
                 <br />Unser Anspruch ist es, nicht einfach nur eine Dienstleistung anzubieten, sondern echte Entlastung zu schaffen – mit klarer Kommunikation, flexibler Planung und einem starken Team im Hintergrund.
-                <br />MILODO Medical Group – damit Sicherheit planbar wird.
+                <br />MILODO Medical – damit Sicherheit planbar wird.
               </p>
 
 	              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -345,7 +345,7 @@ export default async function HomePage() {
                   >
 	                    <Image
 	                      src={HOME_IMAGES.hero}
-	                      alt="Milodo Medical Group – Hero Bild"
+	                      alt="Milodo Medical – Hero Bild"
 	                      width={1600}
 	                      height={1100}
 	                      priority

@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: "Milodo Medical Group",
+    default: "Milodo Medical",
     template: "%s · Milodo Medical",
   },
   description:
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Milodo Medical Group",
-    title: "Milodo Medical Group",
+    siteName: "Milodo Medical",
+    title: "Milodo Medical",
     description:
       "Personalvermittlung im Rettungsdienst (Börse) in NRW · Erste-Hilfe-Ausbildung · Sanitätsdienst.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Milodo Medical Group",
+    title: "Milodo Medical",
     description:
       "Personalvermittlung im Rettungsdienst (Börse) in NRW · Erste-Hilfe-Ausbildung · Sanitätsdienst.",
   },
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: legal.companyName ?? "Milodo Medical Group",
+    name: legal.companyName ?? "Milodo Medical",
     url: baseUrl,
     logo: `${baseUrl}/logo/Logo.png`,
     email: legal.email ?? undefined,

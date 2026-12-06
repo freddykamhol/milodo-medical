@@ -7,7 +7,7 @@ export default function SiteFooter(props: { contactEmail?: string }) {
         <div className="mx-auto max-w-6xl px-6 pb-10 pt-10">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <div className="text-sm font-semibold tracking-tight">Milodo Medical Group</div>
+              <div className="text-sm font-semibold tracking-tight">Milodo Medical</div>
               <div className="mt-2 text-sm leading-relaxed text-[color:var(--muted)]">
                 Betriebliche Erste-Hilfe-Ausbildung und Notfalltrainings für Arztpraxen sowie Pflegeeinrichtungen – in
                 NRW.
@@ -72,7 +72,7 @@ export default function SiteFooter(props: { contactEmail?: string }) {
           </div>
 
           <div className="mt-10 flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-sm text-[color:var(--muted)] md:flex-row md:items-center md:justify-between">
-            <div>© Milodo Medical Group</div>
+            <div>© Milodo Medical</div>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <Link className="hover:text-[var(--foreground)]" href="/beitraege">
                 Alle Beiträge

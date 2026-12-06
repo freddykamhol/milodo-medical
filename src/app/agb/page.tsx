@@ -36,7 +36,7 @@ export default function AgbPage() {
   return (
     <LegalPage
       title="Allgemeine Geschäftsbedingungen"
-      lead="Allgemeine Geschäftsbedingungen der MILODO Medical Group für Geschäftskunden (B2B)."
+      lead="Allgemeine Geschäftsbedingungen der MILODO Medical für Geschäftskunden (B2B)."
       toc={sections.map((section) => ({ href: `#${section.id}`, label: section.title }))}
     >
       <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface-2)] p-5 text-sm leading-relaxed text-[color:var(--muted)]">
