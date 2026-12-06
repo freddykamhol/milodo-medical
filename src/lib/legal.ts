@@ -22,7 +22,11 @@ export type LegalEntity = {
 
 export function legalEntityFromEnv(): LegalEntity {
   return {
-    companyName: clean(process.env.NEXT_PUBLIC_COMPANY_NAME),
+    companyName:
+      clean(process.env.NEXT_PUBLIC_COMPANY_NAME)?.replace(
+        /\b(milodo\s+medical)\s+group\b/gi,
+        "$1",
+      ) ?? null,
     legalForm: clean(process.env.NEXT_PUBLIC_COMPANY_LEGAL_FORM),
     address: clean(process.env.NEXT_PUBLIC_COMPANY_ADDRESS),
     email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
