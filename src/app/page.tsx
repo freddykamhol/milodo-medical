@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
+import borseImage from "../../public/images/home/boerse.png";
+import firstAidImage from "../../public/images/home/erste-hilfe.png";
 import ContactForm from "./contact-form";
 import BlogCarousel from "./blog-carousel";
 import ScrollFx from "./scroll-fx";
@@ -17,8 +19,8 @@ const INQUIRY_CC_EMAIL = process.env.NEXT_PUBLIC_INQUIRY_CC_EMAIL ?? "";
 
 const HOME_IMAGES = {
   hero: "/images/home/hero2.png",
-  borse: "/images/home/boerse.png",
-  firstAid: "/images/home/erste-hilfe.png",
+  borse: borseImage,
+  firstAid: firstAidImage,
   sanitaet: "/images/home/sanitaetsdienst.png",
 } as const;
 
