@@ -8,10 +8,10 @@ export default function SiteHeader(props: { variant?: "home" | "page" }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
         <Link href="/" className="inline-flex items-center py-1">
           <Image
-            src="/logo/MILODO.png"
+            src="/logo/MILODOlogo.png"
             alt="Milodo Medical"
-            width={160}
-            height={160}
+            width={384}
+            height={103}
             priority={variant === "home"}
             className="h-9 w-auto object-contain sm:h-10"
           />
